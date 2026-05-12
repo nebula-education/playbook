@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Segment Needs and Entry Techniques</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Questrial&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #151821;
+    --cream: #F0EBD8;
+    --grey: #8A8FA8;
+    --purple: #6B63E8;
+    --blue: #3CC4F5;
+    --amber: #E8A44A;
+    --violet: #9B6FE8;
+    --teal: #1A2F2F;
+    --dark1: #1E2533;
+    --dark2: #1A1F2E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Questrial', sans-serif;
+    min-height: 100vh;
+    padding: 48px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 900px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 52px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .header-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: rgba(60,196,245,0.08);
+    border: 1px solid rgba(60,196,245,0.2);
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-family: 'Lora', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .header p {
+    font-size: 15px;
+    color: var(--grey);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Column headers */
+  .col-headers {
+    display: grid;
+    grid-template-columns: 140px 1fr 1fr 1.6fr;
+    gap: 0;
+    margin-bottom: 4px;
+    padding: 0 0 0 0;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .col-header {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--grey);
+    padding: 8px 16px 8px 20px;
+  }
+
+  /* Segment rows */
+  .segment-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 1fr 1.6fr;
+    gap: 0;
+    margin-bottom: 3px;
+    border-radius: 14px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: transform 0.2s ease;
+  }
+
+  .segment-row:hover {
+    transform: translateY(-1px);
+  }
+
+  .segment-row.visible {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .segment-row:nth-child(2) { animation-delay: 0.15s; }
+  .segment-row:nth-child(3) { animation-delay: 0.25s; }
+  .segment-row:nth-child(4) { animation-delay: 0.35s; }
+  .segment-row:nth-child(5) { animation-delay: 0.45s; }
+
+  .cell {
+    padding: 22px 20px;
+    background: var(--dark1);
+    border-right: 1px solid rgba(255,255,255,0.04);
+    position: relative;
+  }
+
+  .cell:last-child { border-right: none; }
+
+  /* Segment name cell */
+  .cell-segment {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 20px;
+    border-left: 4px solid;
+  }
+
+  .segment-name {
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  /* Need cell */
+  .cell-need {
+    font-size: 13px;
+    color: var(--cream);
+    line-height: 1.55;
+    background: var(--dark2);
+  }
+
+  /* Technique cell */
+  .cell-technique {
+    background: #181E2C;
+  }
+
+  .technique-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .technique-text {
+    font-size: 13px;
+    color: var(--cream);
+    line-height: 1.5;
+  }
+
+  /* Example cell */
+  .cell-example {
+    background: #151C29;
+  }
+
+  .example-quote {
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    color: var(--cream);
+    line-height: 1.7;
+    padding-left: 14px;
+    border-left: 3px solid;
+    opacity: 0.9;
+  }
+
+  /* Segment-specific colors */
+  .row-np .cell-segment { border-left-color: var(--blue); }
+  .row-np .technique-badge { background: rgba(60,196,245,0.15); color: var(--blue); }
+  .row-np .example-quote { border-left-color: var(--blue); }
+
+  .row-lo .cell-segment { border-left-color: var(--purple); }
+  .row-lo .technique-badge { background: rgba(107,99,232,0.15); color: var(--purple); }
+  .row-lo .example-quote { border-left-color: var(--purple); }
+
+  .row-ca .cell-segment { border-left-color: var(--violet); }
+  .row-ca .technique-badge { background: rgba(155,111,232,0.15); color: var(--violet); }
+  .row-ca .example-quote { border-left-color: var(--violet); }
+
+  .row-pr .cell-segment { border-left-color: var(--amber); }
+  .row-pr .technique-badge { background: rgba(232,164,74,0.15); color: var(--amber); }
+  .row-pr .example-quote { border-left-color: var(--amber); }
+
+  /* Footer */
+  .footer {
+    margin-top: 36px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--grey);
+    opacity: 0.6;
+    animation: fadeUp 0.6s 0.6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    .col-headers { display: none; }
+
+    .segment-row {
+      grid-template-columns: 1fr;
+      margin-bottom: 16px;
+    }
+
+    .cell {
+      border-right: none;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .cell:last-child { border-bottom: none; }
+
+    .cell-segment {
+      border-left-width: 4px;
+      border-bottom: none;
+      padding: 18px 20px;
+    }
+
+    .cell-need::before {
+      content: 'What the client needs';
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 6px;
+    }
+
+    .cell-technique::before {
+      content: 'Trust entry technique';
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 8px;
+    }
+
+    .cell-example::before {
+      content: 'How it sounds';
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 8px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-label">Reference guide</div>
+    <h1>Segment Needs and Entry Techniques</h1>
+    <p>What each client needs at the start — and how to deliver it.</p>
+  </div>
+
+  <!-- Column headers -->
+  <div class="col-headers">
+    <div class="col-header">Segment</div>
+    <div class="col-header">What the client needs</div>
+    <div class="col-header">Trust entry technique</div>
+    <div class="col-header">How it sounds</div>
+  </div>
+
+  <!-- Non-Payer -->
+  <div class="segment-row row-np visible">
+    <div class="cell cell-segment">
+      <div class="segment-name">Non-Payer</div>
+    </div>
+    <div class="cell cell-need">
+      To feel that there is real value and "magic" here
+    </div>
+    <div class="cell cell-technique">
+      <div class="technique-badge">Tool demonstration + early insight</div>
+      <div class="technique-text">Name the cards or tools and deliver a first impression immediately</div>
+    </div>
+    <div class="cell cell-example">
+      <div class="example-quote">"As I look into your situation through the cards, I can already see emotional hesitation from him…"</div>
+    </div>
+  </div>
+
+  <!-- Low -->
+  <div class="segment-row row-lo visible">
+    <div class="cell cell-segment">
+      <div class="segment-name">Low</div>
+    </div>
+    <div class="cell cell-need">
+      To feel that time and money are used efficiently
+    </div>
+    <div class="cell cell-technique">
+      <div class="technique-badge">Symptom → Cause → Action</div>
+      <div class="technique-text">Give a structured explanation with a clear next step</div>
+    </div>
+    <div class="cell cell-example">
+      <div class="example-quote">"What you're seeing is the distance (symptom). The reason is his fear of commitment (cause). The best step now is to give space (action)."</div>
+    </div>
+  </div>
+
+  <!-- Casual -->
+  <div class="segment-row row-ca visible">
+    <div class="cell cell-segment">
+      <div class="segment-name">Casual</div>
+    </div>
+    <div class="cell cell-need">
+      To feel the experience and emotional engagement, not just receive an answer
+    </div>
+    <div class="cell cell-technique">
+      <div class="technique-badge">Imagery + sensory language + engagement</div>
+      <div class="technique-text">Use vivid images and invite the client to co-direct the session</div>
+    </div>
+    <div class="cell cell-example">
+      <div class="example-quote">"This connection doesn't feel closed… it's more like a door left slightly open."</div>
+    </div>
+  </div>
+
+  <!-- Promising -->
+  <div class="segment-row row-pr visible">
+    <div class="cell cell-segment">
+      <div class="segment-name">Promising</div>
+    </div>
+    <div class="cell cell-need">
+      To see depth and serious work with their situation
+    </div>
+    <div class="cell cell-technique">
+      <div class="technique-badge">Explanation + patterns + analytical framing</div>
+      <div class="technique-text">Go beyond the surface — explain the mechanism behind the situation</div>
+    </div>
+    <div class="cell cell-example">
+      <div class="example-quote">"What I'm seeing is a pattern — he tends to withdraw when emotional pressure builds, and that's what's happening now."</div>
+    </div>
+  </div>
+
+
+
+</div>
+
+</body>
+</html>
